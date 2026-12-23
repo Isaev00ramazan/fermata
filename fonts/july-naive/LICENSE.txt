@@ -1,0 +1,154 @@
+﻿JULY NAIVE — FREE USE LICENSE / NO FONT FILE MODIFICATION
+Version 1.0 — 22 October 2026
+Copyright © 2026 July Design.
+
+ЛИЦЕНЗИЯ НА ИСПОЛЬЗОВАНИЕ ШРИФТА JULY NAIVE
+
+Правообладатель и автор: July Design.
+Шрифт: July Naive, начертание Regular.
+Файлы: JulyNaive-Regular.otf и JulyNaive-Regular.ttf.
+
+1. РАЗРЕШЁННОЕ ИСПОЛЬЗОВАНИЕ
+
+Автор предоставляет бесплатное неисключительное разрешение использовать
+шрифт в личных и коммерческих проектах без ограничения срока и территории.
+
+Разрешается использовать шрифт в логотипах, фирменном стиле, упаковке,
+рекламе, презентациях, публикациях, социальных сетях, видео, печатной
+продукции, дизайне сайтов и приложений, а также в клиентских проектах.
+
+Разрешается продавать готовые работы и товары, в дизайне которых
+использован шрифт. Дополнительная плата автору за такое использование
+не требуется. Указание автора на готовых работах не обязательно.
+
+Разрешается менять размер, цвет и оформление набранного текста,
+применять к нему графические эффекты, растрировать его и переводить
+в кривые в составе готового дизайна. Эти действия не считаются
+изменением файла шрифта.
+
+Разрешается встраивать шрифт в готовые документы, сайты и приложения,
+если он используется для отображения текста и сохраняются ограничения
+этой лицензии. Автоматическое создание подмножества символов при
+экспорте готового документа допускается; такое подмножество нельзя
+распространять как самостоятельный изменённый шрифт.
+
+2. ЗАПРЕТ НА ИЗМЕНЕНИЕ ФАЙЛОВ ШРИФТА
+
+Без отдельного разрешения автора запрещается:
+— редактировать или заменять глифы в файлах шрифта;
+— изменять контуры, метрики, кернинг, интервалы или состав символов;
+— переименовывать шрифт или изменять сведения об авторстве;
+— создавать и распространять изменённые версии, новые начертания
+  или производные шрифтовые файлы на основе этого шрифта;
+— конвертировать и распространять шрифт как изменённый самостоятельный
+  файл в другом формате.
+
+Наличие технической возможности редактирования, извлечения контуров
+или повторной сборки шрифта не предоставляет разрешения на такие
+изменения. Исключения для работы с текстом и встраивания готовых
+документов прямо указаны в разделе 1.
+
+3. ПЕРЕДАЧА ОРИГИНАЛЬНЫХ ФАЙЛОВ
+
+Бесплатное перераспространение оригинальных файлов шрифта разрешено
+при одновременном соблюдении следующих условий:
+— файлы шрифта остаются без изменений;
+— вместе с ними передаются README.txt и LICENSE.txt;
+— сохраняются имя автора, сведения об авторских правах и эта лицензия;
+— шрифт не выдаётся за разработку другого лица.
+
+4. АВТОРСКИЕ ПРАВА
+
+Все права на сам шрифт и его исходные формы букв сохраняются
+за July Design. Эта лицензия разрешает использование шрифта,
+но не передаёт права собственности на него.
+
+Ограничения на файлы шрифта не обязывают распространять готовый
+дизайн на тех же условиях и не передают автору шрифта права
+на созданный пользователем макет.
+
+5. ПРЕДОСТАВЛЕНИЕ «КАК ЕСТЬ»
+
+Шрифт предоставляется «как есть», без гарантий пригодности
+для конкретной задачи или совместимости со всеми программами.
+В пределах, допускаемых применимым законодательством, автор
+не отвечает за убытки, возникшие вследствие использования шрифта.
+
+Использование и передача шрифта допускаются только на условиях
+этой лицензии. Для действий, выходящих за эти условия,
+необходимо отдельное разрешение July Design.
+
+
+ENGLISH LICENSE
+
+Copyright holder and author: July Design.
+Typeface: July Naive, Regular.
+Files: JulyNaive-Regular.otf and JulyNaive-Regular.ttf.
+
+1. PERMITTED USE
+
+The author grants a free, non-exclusive, worldwide permission to use
+the font in personal and commercial projects without a time limit.
+
+Permitted uses include logos, branding, packaging, advertising,
+presentations, publications, social media, videos, printed products,
+website and application design, and work for clients.
+
+You may sell finished work and products whose designs use this font.
+No additional royalty is required. Attribution is not required
+in finished work.
+
+You may resize, colour, style, rasterize or outline typeset text
+within your artwork. These actions do not count as modifying
+the font files.
+
+You may embed the font in finished documents, websites and applications
+for text display, subject to this license. Automatic glyph subsetting
+when exporting a finished document is allowed; the subset must not
+be distributed as a separate modified font.
+
+2. NO FONT FILE MODIFICATION
+
+Without separate permission from the author, you must not:
+— edit or replace glyphs in the font files;
+— change outlines, metrics, kerning, spacing or character coverage;
+— rename the font or alter authorship information;
+— create or distribute modified versions, new styles, or derivative
+  font files based on this font;
+— convert and distribute the font as a modified standalone file
+  in a different format.
+
+The technical ability to edit the font, extract its outlines or rebuild
+it does not grant permission to modify it. The artwork and document
+embedding exceptions are expressly described in section 1.
+
+3. REDISTRIBUTION OF ORIGINAL FILES
+
+Free redistribution of the original font files is permitted only if:
+— the font files remain unmodified;
+— README.txt and LICENSE.txt accompany the font;
+— authorship, copyright notices and this license are preserved;
+— the font is not presented as another person's original creation.
+
+4. OWNERSHIP
+
+July Design retains all rights in the font and its original letterforms.
+This license permits use of the font; it does not transfer ownership.
+
+The restrictions on the font files do not require your finished artwork
+to use the same license and do not give the font author ownership
+of your design.
+
+5. PROVIDED “AS IS”
+
+The font is provided “as is”, without a warranty of fitness for
+a particular purpose or compatibility with every application.
+To the extent permitted by applicable law, the author is not liable
+for losses arising from use of the font.
+
+Use and redistribution are permitted only under this license.
+For permission beyond these terms, contact July Design.
+
+The Russian and English sections express the same terms.
+If their wording is interpreted differently, the Russian text prevails.
+
