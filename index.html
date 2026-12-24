@@ -108,12 +108,12 @@ nav a[aria-current]{color:var(--mark);font-weight:600}
 .now h2{font-size:clamp(27px,8.2vw,44px);overflow-wrap:anywhere}
 .now p{margin:8px 0 0}
 .seek{margin-top:22px!important}
-.seek input{color:inherit;width:100%;height:32px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
-.seek input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(currentColor,currentColor) 0/var(--p,0%) 100% no-repeat,color-mix(in srgb,currentColor 32%,transparent)}
-.seek input::-moz-range-track{height:4px;background:color-mix(in srgb,currentColor 32%,transparent)}
-.seek input::-moz-range-progress{height:4px;background:currentColor}
-.seek input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:currentColor;margin-top:-8px}
-.seek input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:currentColor}
+.sl{color:inherit;width:100%;height:32px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+.sl::-webkit-slider-runnable-track{height:4px;background:linear-gradient(currentColor,currentColor) 0/var(--p,0%) 100% no-repeat,color-mix(in srgb,currentColor 32%,transparent)}
+.sl::-moz-range-track{height:4px;background:color-mix(in srgb,currentColor 32%,transparent)}
+.sl::-moz-range-progress{height:4px;background:currentColor}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:currentColor;margin-top:-8px}
+.sl::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:currentColor}
 .seek div{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
 .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:12px!important}
 .ctl button{width:54px;height:60px;display:grid;place-items:center}
@@ -122,6 +122,10 @@ nav a[aria-current]{color:var(--mark);font-weight:600}
 .ctl .pp svg{width:36px;height:36px}
 .ctl [aria-pressed=false]{opacity:.55}
 .full :focus-visible,.mini :focus-visible,.head :focus-visible{outline-color:var(--t)}
+.vol{display:flex;align-items:center;gap:12px;margin-top:10px!important;min-height:44px;font-size:14px}
+.vol button{width:44px;height:44px;display:grid;place-items:center;margin-left:-8px;flex:none}
+.vol svg{width:24px;height:24px}
+.vol input{flex:1;min-width:0}
 .src{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;margin-top:14px!important;min-height:52px}
 .src .fav,.src .fav[aria-pressed=true]{color:inherit;flex:none}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--fill);color:var(--ink);border:1px solid var(--line);padding:12px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 36px)}
@@ -144,7 +148,7 @@ nav a[aria-current]{color:var(--mark);font-weight:600}
 <section class="full" id="full" aria-label="Плеер" role="dialog">
   <button class="close" id="fClose" aria-label="Свернуть плеер"></button>
   <div class="now"><h2 id="fT"></h2><p id="fS"></p></div>
-  <div class="seek" id="fSeek"><input type="range" id="pos" min="0" max="1000" value="0" step="1" aria-label="Позиция в записи"><div><span id="tA">0:00</span><span id="tB">0:00</span></div></div>
+  <div class="seek" id="fSeek"><input class="sl" type="range" id="pos" min="0" max="1000" value="0" step="1" aria-label="Позиция в записи"><div><span id="tA">0:00</span><span id="tB">0:00</span></div></div>
   <div class="ctl">
     <button id="fShuf" aria-label="Вперемешку" aria-pressed="false"></button>
     <button id="fPrev" aria-label="Предыдущая запись"></button>
@@ -152,6 +156,7 @@ nav a[aria-current]{color:var(--mark);font-weight:600}
     <button id="fNext" aria-label="Следующая запись"></button>
     <button id="fRep" aria-label="Повторять запись" aria-pressed="false"></button>
   </div>
+  <div class="vol" id="fVol"><button id="vMute"></button><input class="sl" type="range" id="vol" min="0" max="100" value="100" step="1" aria-label="Громкость"></div>
   <div class="src"><span id="fSrc"></span><button class="fav" id="fFav" aria-label="В избранное"></button></div>
 </section>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -207,6 +212,8 @@ const I = {
   shuf: P('M16 3l5 4-5 4V8.2h-1.6L8.5 18H3v-2.4h4.1L13 5.8h3zM3 6h5.5l2 3.2-1.4 2.3L7.1 8.4H3zM13.3 14l1.4 1.8H16V13l5 4-5 4v-2.8h-2.6l-1.6-2z'),
   rep: P('M17 2l4.5 4L17 10V7.2H6.4V12H4V4.8h13zM7 22l-4.500-4L7 14v2.800h10.600V12H20v7.200H7z'),
   comp: P('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'), radio: P('M5 8.500 16.500 3l.8 1.800L10.600 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-.500zM8 10.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM14 12h5v2h-5z'),
+  vol: P('M3 9v6h4l6 5V4L7 9zM15.500 8v8a4.500 4.500 0 0 0 0-8zM15.500 3.800v2.200a6.300 6.300 0 0 1 0 12v2.200a8.400 8.400 0 0 0 0-16.400z'),
+  mute: P('M3 9v6h4l6 5V4L7 9zM15 9.400l1.400-1.400 2.100 2.100L20.600 8 22 9.400 19.900 11.500 22 13.600 20.600 15l-2.100-2.100L16.400 15 15 13.600l2.100-2.100z'),
   find: P('M10.500 3a7.500 7.500 0 1 0 4.600 13.400l4.600 4.600 1.500-1.500-4.600-4.600A7.500 7.500 0 0 0 10.500 3zm0 2.200a5.300 5.300 0 1 1 0 10.600 5.300 5.300 0 0 1 0-10.600z')
 };
 const SUN = P('M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.500 4.900l1.400-1.400 2.800 2.800-1.400 1.400zM16.300 17.700l1.400-1.400 2.800 2.800-1.400 1.400zM3.500 19.100l2.800-2.800 1.400 1.400-2.800 2.800zM16.300 6.300l2.800-2.800 1.400 1.400-2.800 2.800z'), MOON = P('M20.500 14.300A8.700 8.700 0 0 1 9.700 3.500a8.700 8.700 0 1 0 10.800 10.800z');
@@ -277,7 +284,7 @@ function start(play = true, at = 0) {
   resumeAt = at; wantPlay = play;
   au.src = cur.u;
   if (play) au.play().catch(onPlayRefused);
-  meta(); draw(); marks(); remember();
+  meta(); draw(); marks(); remember(); if ($('full').classList.contains('open')) credit();
 }
 const onPlayRefused = e => { if (e && e.name === 'NotAllowedError') { wantPlay = false; draw(); toast('Нажмите «Играть» ещё раз'); } };
 function toggle() {
@@ -358,13 +365,32 @@ $('mPlay').onclick = $('fPlay').onclick = toggle; $('mNext').onclick = $('fNext'
 $('fRep').onclick = () => { repeat = !repeat; save('rep', repeat); draw(); };
 $('fShuf').onclick = () => { shuffle = !shuffle; save('shuf', shuffle); if (cur) { if (shuffle) { queue = [cur, ...shuffled(base.filter(x => x.id !== cur.id))]; qi = 0; } else { queue = base; qi = Math.max(0, base.findIndex(x => x.id === cur.id)); } } draw(); };
 $('fFav').onclick = () => flip(cur);
+
+/* ---------- громкость ---------- */
+/* На iPhone Safari не даёт сайту менять громкость, там вместо ползунка подсказка. Web Audio не подходит: с ним музыка смолкает при блокировке */
+let vol = load('vol', 100), volWas = vol || 100;
+function setVol(v) {
+  vol = v; if (v) volWas = v;
+  au.volume = (v / 100) ** 2;                          // квадрат: на слух громкость меняется ровно по всей длине
+  $('vol').value = v; $('vol').style.setProperty('--p', v + '%'); $('vol').setAttribute('aria-valuetext', v + '%');
+  $('vMute').innerHTML = v ? I.vol : I.mute; $('vMute').setAttribute('aria-label', v ? 'Выключить звук' : 'Включить звук');
+}
+$('vol').addEventListener('input', e => setVol(+e.target.value));
+$('vol').addEventListener('change', () => save('vol', vol));
+$('vMute').onclick = () => { setVol(vol ? 0 : volWas); save('vol', vol); };
+au.volume = .5;
+setTimeout(() => {                                     // Safari на iPhone возвращает единицу не сразу, поэтому проверяем чуть позже
+  if (Math.abs(au.volume - .5) < .01) return setVol(vol);
+  $('fVol').textContent = 'Громкость меняется кнопками сбоку на телефоне';
+}, 50);
+
 let backTo;
 function openFull() { backTo = document.activeElement; $('full').classList.add('open'); credit(); $('fClose').focus({ preventScroll: true }); }
 function closeFull() { $('full').classList.remove('open'); backTo?.focus?.({ preventScroll: true }); }
 $('mOpen').onclick = openFull; $('fClose').onclick = closeFull;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
 let ty = null;
-$('full').addEventListener('touchstart', e => ty = e.target.id === 'pos' || $('full').scrollTop > 0 ? null : e.touches[0].clientY, { passive: true });
+$('full').addEventListener('touchstart', e => ty = e.target.type === 'range' || $('full').scrollTop > 0 ? null : e.touches[0].clientY, { passive: true });
 $('full').addEventListener('touchend', e => { if (ty != null && e.changedTouches[0].clientY - ty > 90) closeFull(); ty = null; });
 
 /* Авторы и лицензия: берём со страницы записи на Commons */
